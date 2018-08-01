@@ -1,20 +1,23 @@
 ```
+
 CSVPRINTF(1)                BSD General Commands Manual                CSVPRINTF(1)
 
-NAME
-     csvprintf -- Simple CSV file parser for the UNIX command line
+NNAAMMEE
+     ccssvvpprriinnttff -- Simple CSV file parser for the UNIX command line
 
-SYNOPSIS
-     csvprintf [-i] [-q char] [-s char] [-f file] format
+SSYYNNOOPPSSIISS
+     ccssvvpprriinnttff [--ii] [--qq _c_h_a_r] [--ss _c_h_a_r] [--ff _f_i_l_e] _f_o_r_m_a_t
 
-     csvprintf [-i] [-q char] [-s char] [-f file] [-e enc] -x
+     ccssvvpprriinnttff --xx [--ii] [--qq _c_h_a_r] [--ss _c_h_a_r] [--ff _f_i_l_e] [--ee _e_n_c]
 
-     xml2csv [file.xml]
+     ccssvvpprriinnttff --XX [--ii] [--qq _c_h_a_r] [--ss _c_h_a_r] [--ff _f_i_l_e] [--ee _e_n_c]
 
-DESCRIPTION
-     csvprintf is a simple UNIX command line utility for parsing CSV files.
+     xxmmll22ccssvv [_f_i_l_e_._x_m_l]
 
-     csvprintf works like the printf(1) command line utility.  You supply a
+DDEESSCCRRIIPPTTIIOONN
+     ccssvvpprriinnttff is a simple UNIX command line utility for parsing CSV files.
+
+     ccssvvpprriinnttff works like the printf(1) command line utility.  You supply a
      printf(1) format string on the command line and each record of the CSV file is
      formatted accordingly.  Each format specifier in the format string is required
      to start with a column accessor to specify which CSV column to use.
@@ -24,62 +27,67 @@ DESCRIPTION
      ``%3$d'' would format the third CSV column as a decimal value.  In addition,
      the ``%0$d'' specifier will print the number of columns in the record.
 
-     Under the hood, csvprintf invokes the printf(1) executable on each CSV row it
+     Under the hood, ccssvvpprriinnttff invokes the printf(1) executable on each CSV row it
      parses.
 
-     csvprintf can also convert CSV files into XML documents.  The xml2csv command
+     ccssvvpprriinnttff can also convert CSV files into XML documents.  The xxmmll22ccssvv command
      converts XML documents so generated back into CSV files.
 
-OPTIONS
-     -e      Specify input character encoding.  By default, ISO-8859-1 is assumed.
+OOPPTTIIOONNSS
+     --ee      Specify input character encoding.  By default, ISO-8859-1 is assumed.
              This option only affects XML mode.
 
-     -f      Read CSV input from the specified file.  By default (or if ``-'' is
-             specified), csvprintf reads from standard input.
+     --ff      Read CSV input from the specified file.  By default (or if ``-'' is
+             specified), ccssvvpprriinnttff reads from standard input.
 
-     -i      Ignore the very first CSV record in the input (typically contains col-
+     --ii      Ignore the very first CSV record in the input (typically contains col-
              umn names).
 
-     -q      Specify an alternate CSV column quote character.  The usual backslash
+     --qq      Specify an alternate CSV column quote character.  The usual backslash
              escape sequences are accepted.  The default quote character is double
              quote.
 
-     -s      Specify an alternate CSV column separator character.  The usual back-
+     --ss      Specify an alternate CSV column separator character.  The usual back-
              slash escape sequences are accepted.  The default separator character
              is comma.
 
-     -h      Output usage message and exit.
+     --hh      Output usage message and exit.
 
-     -v      Output version information and exit.
+     --vv      Output version information and exit.
 
-     -x      Convert the CSV input into an XML document.  If the input character
-             encoding is other than ISO-8859-1, specify using the -e flag.
+     --xx      Convert the CSV input into an XML document.  If the input character
+             encoding is other than ISO-8859-1, specify using the --ee flag.
 
-CSV FORMAT
-     csvprintf parses according to the format described by ``The Comma Separated
+     --XX      Same as --xx, but it also causes the values in the first row to be used
+             as the XML tag names for the corresponding columns.
+
+             This flag implies --ii.
+
+CCSSVV FFOORRMMAATT
+     ccssvvpprriinnttff parses according to the format described by ``The Comma Separated
      Value (CSV) File Format'' (see below).  In particular, quote characters must
      be escaped with an extra quote and whitespace surrounding column values is
      ignored.
 
-EXIT STATUS
-     csvprintf will exit with a status 1 if invalid CSV input is detected.  Other-
+EEXXIITT SSTTAATTUUSS
+     ccssvvpprriinnttff will exit with a status 1 if invalid CSV input is detected.  Other-
      wise, if an invocation of printf(1) fails, processing stops and that exit
      value is returned.
 
-FILES
+FFIILLEESS
      /usr/share/csvprintf/csv.xsl
              XSL transform that converts XML back into CSV format.
 
-SEE ALSO
+SSEEEE AALLSSOO
      printf(1), printf(3).
 
-     csvprintf: Simple CSV file parser for the UNIX command line,
+     _c_s_v_p_r_i_n_t_f_: _S_i_m_p_l_e _C_S_V _f_i_l_e _p_a_r_s_e_r _f_o_r _t_h_e _U_N_I_X _c_o_m_m_a_n_d _l_i_n_e,
      https://github.com/archiecobbs/csvprintf.
 
-     The Comma Separated Value (CSV) File Format,
+     _T_h_e _C_o_m_m_a _S_e_p_a_r_a_t_e_d _V_a_l_u_e _(_C_S_V_) _F_i_l_e _F_o_r_m_a_t,
      http://www.creativyst.com/Doc/Articles/CSV/CSV01.htm.
 
-AUTHOR
+AAUUTTHHOORR
      Archie L. Cobbs <archie@dellroad.org>
 
 BSD                              November 30, 2010                              BSD
