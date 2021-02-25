@@ -3,32 +3,43 @@
 CSVPRINTF(1)                BSD General Commands Manual                CSVPRINTF(1)
 
 NNAAMMEE
-     ccssvvpprriinnttff -- Simple CSV file parser for the UNIX command line
+     ccssvvpprriinnttff -- CSV file parser
 
 SSYYNNOOPPSSIISS
      ccssvvpprriinnttff [--ii] [--qq _c_h_a_r] [--ss _c_h_a_r] [--ff _f_i_l_e] _f_o_r_m_a_t
 
      ccssvvpprriinnttff --xx [--ii] [--qq _c_h_a_r] [--ss _c_h_a_r] [--ff _f_i_l_e] [--ee _e_n_c]
 
-     ccssvvpprriinnttff --XX [--ii] [--qq _c_h_a_r] [--ss _c_h_a_r] [--ff _f_i_l_e] [--ee _e_n_c]
+     ccssvvpprriinnttff --XX [--qq _c_h_a_r] [--ss _c_h_a_r] [--ff _f_i_l_e] [--ee _e_n_c]
 
      xxmmll22ccssvv [_f_i_l_e_._x_m_l]
 
 DDEESSCCRRIIPPTTIIOONN
      ccssvvpprriinnttff is a simple UNIX command line utility for parsing CSV files.
 
-     ccssvvpprriinnttff works like the printf(1) command line utility.  You supply a
-     printf(1) format string on the command line and each record of the CSV file is
-     formatted accordingly.  Each format specifier in the format string is required
-     to start with a column accessor to specify which CSV column to use.
+     ccssvvpprriinnttff works like the printf(1) command line utility: you supply a
+     printf(1) format string on the command line, and each row of the CSV file is
+     split into arguments and formatted accordingly.  The format specifiers in the
+     format string contain numeric or symbolic column accessors to specify which
+     CSV column to format.
 
-     The column accessor is a sequence of decimal digits followed by the ``$''
+     A numeric column accessor is a sequence of decimal digits followed by the _$
      character (the same accessor format supported by printf(1)).  So for example,
-     ``%3$d'' would format the third CSV column as a decimal value.  In addition,
-     the ``%0$d'' specifier will print the number of columns in the record.
+     _"_%_3_$_d_" would format the third CSV column as a decimal value.  In addition, the
+     _"_%_0_$_d_" specifier will print the number of columns in the record.
 
-     Under the hood, ccssvvpprriinnttff invokes the printf(1) executable on each CSV row it
-     parses.
+     When the --ii flag is given, the first row is assumed to contain column names
+     and is not output.  This allows symbolic, instead of numeric, column accessors
+     to be used.  A symbolic column accessor is the column name enclosed in curly
+     braces.
+
+     For example, if the first row is _F_i_r_s_t_N_a_m_e_,_L_a_s_t_n_a_m_e_,_I_d_N_u_m then the format
+     string _"_%_{_I_d_N_u_m_}_0_4_d_: _%_{_L_a_s_t_N_a_m_e_}_s_, _%_{_F_i_r_s_t_N_a_m_e_}_s_" would be equivalent to the
+     format string _"_%_3_$_0_4_d_: _%_2_$_s_, _%_1_$_s_".
+
+     Specifying a column name that does not appear in the first row generates an
+     error, so the use of symbolic column accessors adds an extra consistency
+     check.
 
      ccssvvpprriinnttff can also convert CSV files into XML documents.  The xxmmll22ccssvv command
      converts XML documents so generated back into CSV files.
@@ -37,11 +48,13 @@ OOPPTTIIOONNSS
      --ee      Specify input character encoding.  By default, ISO-8859-1 is assumed.
              This option only affects XML mode.
 
-     --ff      Read CSV input from the specified file.  By default (or if ``-'' is
-             specified), ccssvvpprriinnttff reads from standard input.
+     --ff      Read CSV input from the specified file.
 
-     --ii      Ignore the very first CSV record in the input (typically contains col-
-             umn names).
+             By default (or if ``-'' is specified), ccssvvpprriinnttff reads from standard
+             input.
+
+     --ii      Assume the first CSV record contains column names.  Enable symbolic
+             column accessors and omit that first record from the output.
 
      --qq      Specify an alternate CSV column quote character.  The usual backslash
              escape sequences are accepted.  The default quote character is double
@@ -78,6 +91,10 @@ FFIILLEESS
      /usr/share/csvprintf/csv.xsl
              XSL transform that converts XML back into CSV format.
 
+BBUUGGSS
+     Under the hood, ccssvvpprriinnttff invokes the printf(1) executable on each CSV row it
+     parses, which makes it relatively slow.
+
 SSEEEE AALLSSOO
      printf(1), printf(3).
 
@@ -88,7 +105,7 @@ SSEEEE AALLSSOO
      http://www.creativyst.com/Doc/Articles/CSV/CSV01.htm.
 
 AAUUTTHHOORR
-     Archie L. Cobbs <archie@dellroad.org>
+     Archie L. Cobbs <archie.cobbs@gmail.com>
 
 BSD                              November 30, 2010                              BSD
 ```
