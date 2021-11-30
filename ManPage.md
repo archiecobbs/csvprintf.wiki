@@ -56,11 +56,11 @@ INPUT ENCODING
      This behavior is compatible with ASCII, ISO-8859-1, UTF-8, etc., but not
      multi-byte encodings such as UTF-16, which must be re-encoded first.
 
-     In XML mode, column values must be interpreted according to an assumed charac-
-     ter encoding, which is configured by the -e flag.
+     In XML and JSON modes, column values must be interpreted according to an
+     assumed character encoding which is configured by the -e flag.
 
 OPTIONS
-     -e      Specify input character encoding for XML mode.
+     -e      Specify input character encoding for XML or JSON mode.
 
              By default, ISO-8859-1 is assumed.
 
@@ -75,12 +75,15 @@ OPTIONS
      -j      Convert the CSV input into a JavaScript Object Notation (JSON) text
              sequence document.
 
-             This form is described by RFC 7464 and consists of JSON documents con-
-             catenated and framed by ASCII RS and LF control characters.  This form
-             is compatible with the jq(1) utility's --seq flag.
+             This form is described by RFC 7464 and consists of concatenated JSON
+             documents, each framed by ASCII RS and LF control characters.  This
+             form is compatible with the jq(1) utility's --seq flag.
 
              csvprintf writes each row as a string array or, when the -i flag is
              specified, a object with column name string fields.
+
+             If the input character encoding is other than ISO-8859-1, specify
+             using the -e flag.
 
      -q      Specify an alternate CSV column quote character.  The usual backslash
              escape sequences are accepted.  The default quote character is double
@@ -94,8 +97,10 @@ OPTIONS
 
      -v      Output version information and exit.
 
-     -x      Convert the CSV input into an XML document.  If the input character
-             encoding is other than ISO-8859-1, specify using the -e flag.
+     -x      Convert the CSV input into an XML document.
+
+             If the input character encoding is other than ISO-8859-1, specify
+             using the -e flag.
 
      -X      Same as -x, but it also causes the values in the first row to be used
              as the XML tag names for the corresponding columns.
