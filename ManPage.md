@@ -82,7 +82,7 @@ Bash Mode
      Normally the output just assigns ROW as an array of values.  The resulting
      output can be used like this:
 
-           cat input.csv | csvprintf -b | while read LINE; do
+           cat input.csv | csvprintf -b | while read -r LINE; do
                eval "${LINE}"
                echo "The first column is: ${ROW[0]}"
                echo "The second column is: ${ROW[1]}"
@@ -101,20 +101,25 @@ Bash Mode
 
      can be processed like this:
 
-           cat input.csv | csvprintf -bi -p ROW_ | while read LINE; do
+           cat input.csv | csvprintf -bi -p ROW_ | while read -r LINE; do
                eval "${LINE}"
                echo "First name: ${ROW_First_Name}"
                echo "Last name: ${ROW_Last_Name}"
                echo "Registered: ${ROW_Registered___}"
            done
 
-     The -i flag opens a potential security hole because Bash has several special
-     variables like PATH, TMPDIR, etc., which could be overwritten by malicious
-     input.  To prevent this, csvprintf omits known Bash variables.  They can be
-     explicitly white-listed using the -c flag.
+Bash Mode Security Concerns
+     There are two security issues to be aware of when using Bash Mode.
 
-     In any case, use of the -p flag is recommended in Bash Mode to help avoid
+     First, the -i flag opens a security hole because Bash has several special
+     variables like PATH, TMPDIR, etc., which could be overwritten by malicious in-
+     put.  To prevent this, csvprintf omits known Bash variables, but for tighter
+     security use the -c flag to explicitly white-list the variables you need.  In
+     addition, use of the -p flag is always recommended in Bash Mode to help avoid
      namespace collisions.
+
+     Secondly, if the Bash Mode output is piped into while read then the -r flag
+     must be used to prevent extraneous decoding of backslash escapes.
 
 Input Encoding
      In all modes, lines must be terminated by LF bytes or CR+LF byte pairs, and
@@ -126,8 +131,8 @@ Input Encoding
      In normal and Bash modes, column values are copied from input to output byte-
      wise without interpretation.
 
-     In XML and JSON modes, column values must be interpreted according to an
-     assumed character encoding.  This encoding defaults to ISO-8859-1 but can be
+     In XML and JSON modes, column values must be interpreted according to an as-
+     sumed character encoding.  This encoding defaults to ISO-8859-1 but can be
      changed with the -e flag.
 
 OPTIONS
@@ -168,8 +173,8 @@ OPTIONS
 
              This flag implies -n.
 
-     -j      Convert the input into a JavaScript Object Notation (JSON) text
-             sequence document.
+     -j      Convert the input into a JavaScript Object Notation (JSON) text se-
+             quence document.
 
      -n      Assume the first CSV record contains column names and omit from the
              output.
@@ -205,8 +210,8 @@ OPTIONS
 CSV FORMAT
      csvprintf parses according to the format described by ``The Comma Separated
      Value (CSV) File Format'' (see below).  In particular, quote characters must
-     be escaped with an extra quote and whitespace surrounding column values is
-     ignored.
+     be escaped with an extra quote and whitespace surrounding column values is ig-
+     nored.
 
 EXIT STATUS
      csvprintf will exit with a status 1 if invalid CSV input is detected.  Other-
