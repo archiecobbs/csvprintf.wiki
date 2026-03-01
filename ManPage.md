@@ -24,26 +24,41 @@ DESCRIPTION
      you supply a printf(1) format string on the command line, and each row of the
      CSV file is split into arguments and formatted accordingly.
 
-     The format specifiers in the format string contain numeric or symbolic column
-     accessors to specify which CSV column to format.
+Normal Mode
+     In the first form shown above, the format specifiers in the format string
+     specify which which CSV column to format.  The column accessor within each
+     format specifier takes one of three forms: numeric, symbolic, or column name.
 
      A numeric column accessor is a sequence of decimal digits followed by the $
      character (the same accessor format supported by printf(1)).  So for example,
-     "%3$d" would format the third CSV column as a decimal value.  In addition, the
+     "%3$-10d" would format the third CSV column as a decimal value, left justi-
+     fied, in a 10 column wide field.  Columns are numbered starting at one; the
      "%0$d" specifier will print the number of columns in the record.
 
-     When the -n flag is given, the first row is assumed to contain column names
-     and is not output.  This allows symbolic, instead of numeric, column accessors
-     to be used.  A symbolic column accessor is the column name enclosed in curly
-     braces.
+     When the -i or -n flag is given, the first row is assumed to contain column
+     names and is not output.  This flag also enables support for symbolic and col-
+     umn name column accessors.
 
-     For example, if the first row is FirstName,Lastname,IdNum then the format
-     string "%{IdNum}04d: %{LastName}s, %{FirstName}s" would be equivalent to the
-     format string "%3$04d: %2$s, %1$s".
+     A symbolic column accessor uses the column's name, as specified in the first
+     row, enclosed in curly braces.  For example, if the first row is
+     FirstName,Lastname,IdNum then the format string "%{IdNum}04d: %{LastName}s,
+     %{FirstName}s" would be equivalent to the format string "%3$04d: %2$s, %1$s".
 
-     Specifying a column name that does not appear in the first row generates an
-     error, so the use of symbolic column accessors adds an extra consistency
-     check.
+     Specifying a column name that does not appear in exactly one column in the
+     first row generates an error, so the use of symbolic column accessors adds an
+     extra consistency check.
+
+     A column name column accessor just outputs the name of the column; the row's
+     value in that column is ignored.  This permits column names in the output even
+     when they are not known ahead of time.  A column name column accessor is spec-
+     ified by putting the column's numeric index in square brackets.  For example,
+     the following format string would output the first three columns in each row,
+     labeled by their names, on three lines:
+
+     "%[1]s: %1$s\n%[2]s: %2$s\n%[3]s: %3$s\n".
+
+     If the specified column index is zero or greater than the number of columns in
+     the first row, an error occurs.
 
 XML Mode
      With -x, the entire file is converted into an XML document.
@@ -56,6 +71,8 @@ XML Mode
      The column value sub-elements are named <col1>, <col2>, etc.; with -i, the
      sub-elements use the column names read from the first row (with illegal char-
      acters replaced by underscores).
+
+     Specifying -X is equivalent to specifying both -x and -i.
 
      In XML mode, a character encoding must be assumed; see -e.
 
@@ -71,7 +88,8 @@ JSON Mode
 
      Normally each row is written as a string array; with -i, each row is written
      as an object, using column names for fields.  An error occurs if two columns
-     have the same name.
+     to be output have the same name.  Use the -c flag to whitelist the set of
+     fields that are output.
 
      In JSON mode, a character encoding must be assumed; see -e.
 
@@ -147,6 +165,8 @@ OPTIONS
 
              If any colname doesn't exist, an error occurs.
 
+             Use of this flag requires the -i, -n, or -X flag.
+
      -e      Specify input character encoding for XML or JSON mode.
 
              By default, ISO-8859-1 is assumed.
@@ -179,7 +199,7 @@ OPTIONS
      -n      Assume the first CSV record contains column names and omit from the
              output.
 
-             In normal mode, enable symbolic column accessors.
+             In normal mode, enable symbolic and column name accessors.
 
      -p      Specify a common prefix (UTF-8 encoding) to use with all column names
              in the output.
